@@ -14,7 +14,8 @@ def scan_files(root: Path) -> list[dict]:
     for path in root.rglob("*"):
         if any(part in SKIP_DIRS for part in path.parts):
             continue
-        if not path.is_file():
+        # A scanned repo's symlinks could point at host files outside root.
+        if path.is_symlink() or not path.is_file():
             continue
         try:
             content = path.read_text(encoding="utf-8")
