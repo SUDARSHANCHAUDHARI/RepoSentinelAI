@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from apps.api.app.services.risk_report import escape_markdown
+
 
 def build_review_comment(suggestions: list[dict]) -> str:
     """Return a Markdown review comment."""
@@ -18,7 +20,7 @@ def build_review_comment(suggestions: list[dict]) -> str:
                 "",
                 f"- Severity: `{finding['severity']}`",
                 f"- Type: `{finding['kind']}`",
-                f"- Path: `{evidence.get('path', 'unknown')}`",
+                f"- Path: {escape_markdown(evidence.get('path', 'unknown'))}",
                 f"- Suggestion: {item['suggestion']}",
                 "",
             ]

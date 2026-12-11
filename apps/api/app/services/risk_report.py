@@ -8,6 +8,12 @@ import json
 
 POINTS = {"critical": 60, "high": 35, "medium": 15, "low": 5}
 SEVERITY_ORDER = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+_MD_ESCAPES = {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\\": "\\\\", "`": "\\`", "|": "\\|", "[": "\\[", "]": "\\]", "\r": "\\r", "\n": "\\n"}
+
+
+def escape_markdown(value: object) -> str:
+    """Escape scanned-repo text (paths, file content) before it goes into Markdown."""
+    return "".join(_MD_ESCAPES.get(char, char) for char in str(value))
 
 
 def sort_findings(findings: list[dict]) -> list[dict]:
@@ -50,8 +56,8 @@ def build_markdown_report(findings: list[dict], suggestions: list[dict]) -> str:
                 "",
                 f"- Severity: `{finding['severity']}`",
                 f"- Type: `{finding['kind']}`",
-                f"- Path: `{evidence.get('path', 'unknown')}`",
-                f"- Evidence: `{json.dumps(evidence, sort_keys=True)}`",
+                f"- Path: {escape_markdown(evidence.get('path', 'unknown'))}",
+                f"- Evidence: {escape_markdown(json.dumps(evidence, sort_keys=True))}",
                 f"- Suggested fix: {suggestion_by_kind.get(finding['kind'], 'Review and remediate this finding.')}",
                 "",
             ]
@@ -73,7 +79,7 @@ def build_triage_report(findings: list[dict], suggestions: list[dict]) -> str:
     for finding in ordered:
         evidence = finding.get("evidence", {})
         lines.append(
-            f"- [ ] `{finding['severity']}` {finding['kind']} in `{evidence.get('path', 'unknown')}`: "
+            f"- [ ] `{finding['severity']}` {finding['kind']} in {escape_markdown(evidence.get('path', 'unknown'))}: "
             f"{suggestion_by_kind.get(finding['kind'], 'Review and remediate this finding.')}"
         )
     return "\n".join(lines).rstrip() + "\n"
