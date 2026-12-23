@@ -26,6 +26,8 @@ def main() -> None:
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, default=Path("data/reports"))
     args = parser.parse_args()
+    if not args.repo.is_dir():
+        parser.error(f"repository folder not found: {args.repo}")
 
     findings, suggestions = analyze_repo(args.repo)
     ordered_findings = sort_findings(findings)
