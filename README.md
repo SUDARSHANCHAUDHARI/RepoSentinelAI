@@ -77,12 +77,10 @@ python3 main.py --repo data/samples/repo --out-dir data/reports
 Generated outputs in `data/reports/`:
 
 - `findings.json` — all detected security issues
-- `secrets.json` — hardcoded secrets
-- `dependencies.json` — vulnerable / risky dependencies
-- `dockerfile.json` — Dockerfile audit findings
+- `suggestions.json` — suggested fixes
 - `summary.json` — risk score and severity breakdown
-- `pr-comments.md` — PR-style review comments
-- `report.md` — full Markdown risk report
+- `review-comment.md` — PR-style review comments
+- `risk-report.md` — full Markdown risk report
 - `triage.md` — analyst triage checklist
 
 ## Project Structure
